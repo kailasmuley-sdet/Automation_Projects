@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from '@applitools/eyes-playwright/fixture';
 
 // Playwright TypeScript tests for www.saucedemo.com
 // Test 1: Successful login using credentials 'standard_user' and 'secret_sauce'. Verify the URL changes to '/inventory.html'.
