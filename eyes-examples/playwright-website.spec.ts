@@ -1,4 +1,5 @@
-import { test } from '@applitools/eyes-playwright/fixture'
+import test from "@playwright/test";
+
 
 test('Playwright website', async ({ page, eyes }) => {
   await page.goto('https://playwright.dev/');
