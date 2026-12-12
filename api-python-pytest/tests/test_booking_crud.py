@@ -1,4 +1,5 @@
 from utils.payloads import build_booking_payload
+from utils.schema_validator import assert_valid_schema
 
 
 def test_create_booking(booking_client, auth_token):
@@ -7,6 +8,7 @@ def test_create_booking(booking_client, auth_token):
 
     assert response.status_code == 200
     body = response.json()
+    assert_valid_schema(body, "create_booking_schema.json")
     assert isinstance(body["bookingid"], int) and body["bookingid"] > 0
     assert body["booking"] == payload
 
@@ -19,6 +21,7 @@ def test_get_booking_by_id(booking_client, created_booking):
 
     assert response.status_code == 200
     assert response.json() == created_booking["payload"]
+    assert_valid_schema(response.json(), "booking_schema.json")
 
 
 def test_get_booking_ids_filter_by_name(booking_client, created_booking):
@@ -56,6 +59,7 @@ def test_update_booking_put(booking_client, created_booking, auth_token):
     verify_response = booking_client.get_booking(created_booking["id"])
     assert verify_response.status_code == 200
     assert verify_response.json() == updated_payload
+    assert_valid_schema(response.json(), "booking_schema.json")
 
 
 def test_partial_update_booking_patch(booking_client, created_booking, auth_token):
@@ -66,6 +70,7 @@ def test_partial_update_booking_patch(booking_client, created_booking, auth_toke
     )
     assert response.status_code == 200
     body = response.json()
+    assert_valid_schema(body, "booking_schema.json")
 
     # Updated fields changed
     assert body["firstname"] == "Maya"

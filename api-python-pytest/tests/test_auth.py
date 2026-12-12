@@ -1,5 +1,6 @@
 import pytest
 from utils.config import AUTH_PASSWORD, AUTH_USERNAME
+from utils.schema_validator import assert_valid_schema
 
 
 def test_create_token_success(auth_client):
@@ -11,6 +12,7 @@ def test_create_token_success(auth_client):
     assert "token" in body
     assert isinstance(body["token"], str)
     assert len(body["token"]) > 0
+    assert_valid_schema(body, "auth_token_schema.json")
 
 
 @pytest.mark.parametrize(
