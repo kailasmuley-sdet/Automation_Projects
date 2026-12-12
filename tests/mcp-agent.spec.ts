@@ -19,8 +19,6 @@ test('sorts by price and adds the Sauce Labs Onesie to the cart', async ({ page 
   await page.locator('[data-test="shopping-cart-link"]').click();
 
   await expect(page).toHaveURL(/\/cart\.html$/);
-  await expect(
-    page.getByRole('button', { name: 'View details for Sauce Labs Onesie' }),
-  ).toBeVisible();
+  await expect(page.locator('[data-test="item-2-title-link"]')).toBeVisible();
   await expect(page.getByText('$7.99', { exact: true })).toBeVisible();
 });
