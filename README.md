@@ -82,7 +82,7 @@ npx playwright show-report
 docker build -t playwright-ai-suite .
 
 # Run all tests inside the Linux container
-docker run --rm playwright-ai-suite
+docker run --rm --ipc=host playwright-ai-suite
 ```
 
 ### 3. Updating Visual Baselines
