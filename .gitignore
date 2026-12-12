@@ -6,3 +6,13 @@ node_modules/
 /blob-report/
 /playwright/.cache/
 /playwright/.auth/
+.playwright-mcp/
+
+# Python / Pytest
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+reports/
+allure-results/
