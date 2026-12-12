@@ -74,3 +74,17 @@ def test_partial_update_booking_patch(booking_client, created_booking, auth_toke
     assert body["lastname"] == created_booking["payload"]["lastname"]
     assert body["bookingdates"] == created_booking["payload"]["bookingdates"]
     assert body["additionalneeds"] == created_booking["payload"]["additionalneeds"]
+
+def test_delete_booking(booking_client, auth_token):
+    payload = build_booking_payload(firstname="Delete", lastname="Target")
+    create_response = booking_client.create_booking(payload)
+    assert create_response.status_code == 200
+    booking_id = create_response.json()["bookingid"]
+
+    # Restful Booker returns 201 Created on successful deletion
+    delete_response = booking_client.delete_booking(booking_id, token=auth_token)
+    assert delete_response.status_code == 201
+
+    # Confirm record no longer exists
+    get_response = booking_client.get_booking(booking_id)
+    assert get_response.status_code == 404    

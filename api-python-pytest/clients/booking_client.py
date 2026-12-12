@@ -25,9 +25,16 @@ class BookingClient:
             timeout=DEFAULT_TIMEOUT,
         )
 
-    def get_booking(self, booking_id: int) -> requests.Response:
+    def get_booking(self, booking_id: int | str) -> requests.Response:
         return self.session.get(
             f"{self.base_url}/booking/{booking_id}",
+            timeout=DEFAULT_TIMEOUT,
+        )
+
+    def create_booking_raw(self, raw_body: str) -> requests.Response:
+        return self.session.post(
+            f"{self.base_url}/booking",
+            data=raw_body,
             timeout=DEFAULT_TIMEOUT,
         )
 
