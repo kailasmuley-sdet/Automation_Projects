@@ -1,7 +1,11 @@
+import allure
 from utils.payloads import build_booking_payload
 from utils.schema_validator import assert_valid_schema
 
-
+@allure.epic("Restful Booker API")
+@allure.feature("Booking Management")
+@allure.story("Create Booking")
+@allure.severity(allure.severity_level.BLOCKER)
 def test_create_booking(booking_client, auth_token):
     payload = build_booking_payload(firstname="Sam", lastname="Carter", totalprice=310)
     response = booking_client.create_booking(payload)
@@ -15,7 +19,10 @@ def test_create_booking(booking_client, auth_token):
     # Clean up created record
     booking_client.delete_booking(body["bookingid"], token=auth_token)
 
-
+@allure.epic("Restful Booker API")
+@allure.feature("Booking Management")
+@allure.story("Get Booking by ID")
+@allure.severity(allure.severity_level.BLOCKER)
 def test_get_booking_by_id(booking_client, created_booking):
     response = booking_client.get_booking(created_booking["id"])
 
@@ -24,6 +31,10 @@ def test_get_booking_by_id(booking_client, created_booking):
     assert_valid_schema(response.json(), "booking_schema.json")
 
 
+@allure.epic("Restful Booker API")
+@allure.feature("Booking Management")
+@allure.story("Filter Booking IDs by Name")
+@allure.severity(allure.severity_level.NORMAL)
 def test_get_booking_ids_filter_by_name(booking_client, created_booking):
     payload = created_booking["payload"]
     response = booking_client.get_booking_ids(
@@ -37,7 +48,10 @@ def test_get_booking_ids_filter_by_name(booking_client, created_booking):
     booking_ids = [item["bookingid"] for item in response.json()]
     assert created_booking["id"] in booking_ids
 
-
+@allure.epic("Restful Booker API")
+@allure.feature("Booking Management")
+@allure.story("Update Booking")
+@allure.severity(allure.severity_level.BLOCKER)
 def test_update_booking_put(booking_client, created_booking, auth_token):
     updated_payload = build_booking_payload(
         firstname="Jordan",
@@ -61,7 +75,10 @@ def test_update_booking_put(booking_client, created_booking, auth_token):
     assert verify_response.json() == updated_payload
     assert_valid_schema(response.json(), "booking_schema.json")
 
-
+@allure.epic("Restful Booker API")
+@allure.feature("Booking Management")
+@allure.story("Partial Update Booking")
+@allure.severity(allure.severity_level.NORMAL)
 def test_partial_update_booking_patch(booking_client, created_booking, auth_token):
     patch_payload = {"firstname": "Maya", "totalprice": 375}
 
@@ -80,6 +97,10 @@ def test_partial_update_booking_patch(booking_client, created_booking, auth_toke
     assert body["bookingdates"] == created_booking["payload"]["bookingdates"]
     assert body["additionalneeds"] == created_booking["payload"]["additionalneeds"]
 
+@allure.epic("Restful Booker API")
+@allure.feature("Booking Management")
+@allure.story("Delete Booking")
+@allure.severity(allure.severity_level.BLOCKER)
 def test_delete_booking(booking_client, auth_token):
     payload = build_booking_payload(firstname="Delete", lastname="Target")
     create_response = booking_client.create_booking(payload)

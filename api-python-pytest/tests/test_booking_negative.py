@@ -1,7 +1,12 @@
+import allure
 import pytest
 from utils.payloads import build_booking_payload
 
 
+@allure.epic("Restful Booker API")
+@allure.feature("Booking Management")
+@allure.story("Negative & Edge Test Cases")
+@allure.severity(allure.severity_level.NORMAL)
 @pytest.mark.parametrize(
     "booking_id",
     [
@@ -14,6 +19,10 @@ def test_get_nonexistent_booking_returns_404(booking_client, booking_id):
     assert response.status_code == 404
 
 
+@allure.epic("Restful Booker API")
+@allure.feature("Booking Management")
+@allure.story("Negative & Edge Test Cases")
+@allure.severity(allure.severity_level.NORMAL)
 @pytest.mark.parametrize(
     "token",
     [
@@ -28,6 +37,10 @@ def test_delete_booking_without_valid_auth_returns_403(
     assert response.status_code == 403
 
 
+@allure.epic("Restful Booker API")
+@allure.feature("Booking Management")
+@allure.story("Negative & Edge Test Cases")
+@allure.severity(allure.severity_level.NORMAL)
 @pytest.mark.parametrize("method", ["put", "patch"])
 def test_update_booking_without_auth_returns_403(
     booking_client, created_booking, method
@@ -42,13 +55,19 @@ def test_update_booking_without_auth_returns_403(
         )
     assert response.status_code == 403
 
-
+@allure.epic("Restful Booker API")
+@allure.feature("Booking Management")
+@allure.story("Negative & Edge Test Cases")
+@allure.severity(allure.severity_level.NORMAL)
 def test_delete_nonexistent_booking_returns_405(booking_client, auth_token):
     # Restful Booker returns 405 Method Not Allowed when deleting an unknown ID
     response = booking_client.delete_booking(99999999, token=auth_token)
     assert response.status_code == 405
 
-
+@allure.epic("Restful Booker API")
+@allure.feature("Booking Management")
+@allure.story("Negative & Edge Test Cases")
+@allure.severity(allure.severity_level.NORMAL)
 @pytest.mark.parametrize(
     "invalid_payload",
     [
@@ -74,12 +93,19 @@ def test_create_booking_missing_required_fields_fails(
     response = booking_client.create_booking(invalid_payload)
     assert response.status_code == 500
 
-
+@allure.epic("Restful Booker API")
+@allure.feature("Booking Management")
+@allure.story("Negative & Edge Test Cases")
+@allure.severity(allure.severity_level.NORMAL)
 def test_create_booking_malformed_json_returns_400(booking_client):
     response = booking_client.create_booking_raw('{"firstname": "Broken"')
     assert response.status_code == 400
 
 
+@allure.epic("Restful Booker API")
+@allure.feature("Booking Management")
+@allure.story("Negative & Edge Test Cases")
+@allure.severity(allure.severity_level.NORMAL)
 def test_create_booking_without_optional_additionalneeds(
     booking_client, auth_token
 ):

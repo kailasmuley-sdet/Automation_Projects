@@ -1,8 +1,12 @@
+import allure
 import pytest
 from utils.config import AUTH_PASSWORD, AUTH_USERNAME
 from utils.schema_validator import assert_valid_schema
 
-
+@allure.epic("Restful Booker API")
+@allure.feature("Authentication")
+@allure.story("Valid Token Generation")
+@allure.severity(allure.severity_level.BLOCKER)
 def test_create_token_success(auth_client):
     payload = {"username": AUTH_USERNAME, "password": AUTH_PASSWORD}
     response = auth_client.create_token(payload)
@@ -14,7 +18,10 @@ def test_create_token_success(auth_client):
     assert len(body["token"]) > 0
     assert_valid_schema(body, "auth_token_schema.json")
 
-
+@allure.epic("Restful Booker API")
+@allure.feature("Authentication")
+@allure.story("Invalid Credentials Handling")
+@allure.severity(allure.severity_level.CRITICAL)
 @pytest.mark.parametrize(
     "payload",
     [

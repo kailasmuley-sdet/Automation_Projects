@@ -13,6 +13,9 @@ on:
       - '.github/workflows/api-tests.yml'
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   api-tests:
     timeout-minutes: 10
@@ -36,7 +39,7 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Run API tests and generate reports
+      - name: Run API tests (auto-generates Pytest HTML, JUnit & Allure HTML)
         env:
           BASE_URL: https://restful-booker.herokuapp.com
           AUTH_USERNAME: admin
@@ -44,13 +47,23 @@ jobs:
           DEFAULT_TIMEOUT: "10"
         run: pytest
 
-      - name: Upload Pytest HTML & JUnit Reports
+      - name: Upload Pytest & Allure Reports
         uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
         with:
-          name: api-pytest-reports
-          path: api-python-pytest/reports/
+          name: api-test-reports
+          path: |
+            api-python-pytest/reports/report.html
+            api-python-pytest/reports/junit.xml
+            api-python-pytest/reports/allure-report/index.html
           retention-days: 14
+
+      - name: Publish Allure Report to GitHub Pages
+        if: ${{ !cancelled() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: api-python-pytest/reports/allure-report
 
       - name: Verify Docker image build
         run: docker build -t api-python-pytest .
