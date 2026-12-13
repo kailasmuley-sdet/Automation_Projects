@@ -13,7 +13,7 @@ def auth_client():
 
 
 @pytest.fixture(scope="session")
-def auth_token(auth_client) -> str:
+def auth_token(auth_client: AuthClient) -> str:
     """Reusable token fixture for authenticated CRUD requests."""
     response = auth_client.create_token(
         {"username": AUTH_USERNAME, "password": AUTH_PASSWORD}
@@ -32,7 +32,7 @@ def booking_client():
 
 
 @pytest.fixture
-def created_booking(booking_client, auth_token):
+def created_booking(booking_client: BookingClient, auth_token: str):
     """Creates a fresh booking before a test and cleans it up after."""
     payload = build_booking_payload()
     response = booking_client.create_booking(payload)
@@ -42,3 +42,6 @@ def created_booking(booking_client, auth_token):
     yield {"id": booking_id, "payload": payload}
 
     booking_client.delete_booking(booking_id, token=auth_token)
+
+def pytest_html_report_title(report):
+    report.title = "Restful Booker API Automation Report"

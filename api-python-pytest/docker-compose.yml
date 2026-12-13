@@ -11,4 +11,4 @@ services:
       DEFAULT_TIMEOUT: ${DEFAULT_TIMEOUT:-10}
     volumes:
       - ./reports:/app/reports
-    command: ["pytest", "--junitxml=reports/junit.xml"]
+    command: ["pytest"]
