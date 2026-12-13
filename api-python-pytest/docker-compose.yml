@@ -1,0 +1,14 @@
+services:
+  api-tests:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: api-python-pytest:latest
+    environment:
+      BASE_URL: ${BASE_URL:-https://restful-booker.herokuapp.com}
+      AUTH_USERNAME: ${AUTH_USERNAME:-admin}
+      AUTH_PASSWORD: ${AUTH_PASSWORD:-password123}
+      DEFAULT_TIMEOUT: ${DEFAULT_TIMEOUT:-10}
+    volumes:
+      - ./reports:/app/reports
+    command: ["pytest", "--junitxml=reports/junit.xml"]
